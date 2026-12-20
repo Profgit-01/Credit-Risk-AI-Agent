@@ -5,8 +5,9 @@ A production-ready **FastAPI** credit underwriting microservice migrated out of 
 2. **Predictive ML:** A serialized `scikit-learn` + `XGBoost` `Pipeline` trained on 42,064 cleaned internal banking and CIBIL bureau records to classify applicants into tiers `P1`–`P4`.
 3. **Agentic LLM + RAG:** Gemini tool calling (`run_credit_risk_model`, `search_lending_policy`) grounded in a structured underwriting policy (`artifacts/lending_policy.md`) via section-level TF-IDF retrieval.
 
-**Live App:** `https://credit-risk-ai-agent.onrender.com`  
-**Interactive API Docs (Swagger):** `<YOUR_LIVE_RENDER_URL>/docs`
+**Live App:** https://credit-risk-ai-agent.onrender.com  
+**Interactive API Docs (Swagger):** https://credit-risk-ai-agent.onrender.com/docs
+
 
 ---
 
