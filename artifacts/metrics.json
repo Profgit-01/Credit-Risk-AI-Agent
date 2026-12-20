@@ -1,0 +1,182 @@
+{
+  "dataset_rows": 42064,
+  "full_42_features": {
+    "train_accuracy": 0.8052,
+    "test_accuracy": 0.7782,
+    "test_log_loss": 0.5103,
+    "per_class": {
+      "P1": {
+        "precision": 0.82,
+        "recall": 0.7841,
+        "f1": 0.8017
+      },
+      "P2": {
+        "precision": 0.8204,
+        "recall": 0.9193,
+        "f1": 0.867
+      },
+      "P3": {
+        "precision": 0.444,
+        "recall": 0.271,
+        "f1": 0.3365
+      },
+      "P4": {
+        "precision": 0.7604,
+        "recall": 0.7113,
+        "f1": 0.735
+      }
+    }
+  },
+  "compact_production_model": {
+    "train_accuracy": 0.7955,
+    "test_accuracy": 0.7762,
+    "test_log_loss": 0.5172,
+    "per_class": {
+      "P1": {
+        "precision": 0.8202,
+        "recall": 0.776,
+        "f1": 0.7975
+      },
+      "P2": {
+        "precision": 0.819,
+        "recall": 0.9198,
+        "f1": 0.8665
+      },
+      "P3": {
+        "precision": 0.4431,
+        "recall": 0.278,
+        "f1": 0.3416
+      },
+      "P4": {
+        "precision": 0.7591,
+        "recall": 0.6914,
+        "f1": 0.7237
+      }
+    }
+  },
+  "selected_features": [
+    "enq_L3m",
+    "Age_Oldest_TL",
+    "num_std_12mts",
+    "pct_PL_enq_L6m_of_ever",
+    "max_recent_level_of_deliq",
+    "time_since_recent_enq",
+    "last_prod_enq2",
+    "recent_level_of_deliq",
+    "EDUCATION",
+    "first_prod_enq2",
+    "Secured_TL",
+    "Age_Newest_TL"
+  ],
+  "numeric_features": [
+    "enq_L3m",
+    "Age_Oldest_TL",
+    "num_std_12mts",
+    "pct_PL_enq_L6m_of_ever",
+    "max_recent_level_of_deliq",
+    "time_since_recent_enq",
+    "recent_level_of_deliq",
+    "Secured_TL",
+    "Age_Newest_TL"
+  ],
+  "categorical_features": [
+    "last_prod_enq2",
+    "EDUCATION",
+    "first_prod_enq2"
+  ],
+  "feature_metadata": {
+    "enq_L3m": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 42.0
+    },
+    "Age_Oldest_TL": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 34.0,
+      "max": 385.0
+    },
+    "num_std_12mts": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 122.0
+    },
+    "pct_PL_enq_L6m_of_ever": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    "max_recent_level_of_deliq": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 900.0
+    },
+    "time_since_recent_enq": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 79.0,
+      "max": 4768.0
+    },
+    "recent_level_of_deliq": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 900.0
+    },
+    "Secured_TL": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 235.0
+    },
+    "Age_Newest_TL": {
+      "type": "numeric",
+      "min": 0.0,
+      "median": 7.0,
+      "max": 359.0
+    },
+    "last_prod_enq2": {
+      "type": "categorical",
+      "allowed_values": [
+        "AL",
+        "CC",
+        "ConsumerLoan",
+        "HL",
+        "PL",
+        "others"
+      ]
+    },
+    "EDUCATION": {
+      "type": "categorical",
+      "allowed_values": [
+        "12TH",
+        "GRADUATE",
+        "OTHERS",
+        "POST-GRADUATE",
+        "PROFESSIONAL",
+        "SSC",
+        "UNDER GRADUATE"
+      ]
+    },
+    "first_prod_enq2": {
+      "type": "categorical",
+      "allowed_values": [
+        "AL",
+        "CC",
+        "ConsumerLoan",
+        "HL",
+        "PL",
+        "others"
+      ]
+    }
+  },
+  "versions": {
+    "scikit_learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "pandas": "2.2.3"
+  }
+}

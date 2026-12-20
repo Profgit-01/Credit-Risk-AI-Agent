@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Risk Underwriting & Policy Agent</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:24px; line-height:1.5; }
+    .wrap { max-width:1100px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+    h1 { margin:0; font-size:1.5rem; }
+    .links a { color:var(--accent); text-decoration:none; margin-left:16px; font-size:0.9rem; font-weight:600; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:860px){ .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+    .samples { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .sample-btn { background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:0.8rem; cursor:pointer; }
+    .sample-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    label { display:block; font-size:0.75rem; color:var(--muted); margin-bottom:3px; }
+    input, select { width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:0.85rem; }
+    .actions { display:flex; gap:10px; margin-top:16px; }
+    button.primary { flex:1; background:#0284c7; color:#fff; border:none; border-radius:8px; padding:11px; font-weight:600; cursor:pointer; }
+    button.secondary { flex:1; background:#334155; color:#fff; border:none; border-radius:8px; padding:11px; font-weight:600; cursor:pointer; }
+    button:disabled { opacity:0.55; cursor:wait; }
+    .badge { display:inline-block; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.85rem; margin-right:8px; }
+    .AUTO_APPROVE { background:#14532d; color:#86efac; }
+    .APPROVE_STANDARD { background:#1e3a8a; color:#93c5fd; }
+    .HUMAN_REVIEW { background:#78350f; color:#fcd34d; }
+    .AUTO_REJECT { background:#7f1d1d; color:#fca5a5; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:6px; font-size:0.75rem; background:#0f172a; border:1px solid var(--border); color:var(--muted); }
+    .bar-row { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:0.82rem; }
+    .bar-track { flex:1; height:10px; background:#0f172a; border-radius:6px; overflow:hidden; }
+    .bar-fill { height:100%; background:var(--accent); }
+    .section-title { font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:16px 0 6px; }
+    ul { margin:4px 0; padding-left:18px; font-size:0.86rem; }
+    .alert { background:#451a03; border:1px solid #b45309; color:#fde68a; padding:10px; border-radius:8px; font-size:0.83rem; margin-top:10px; }
+    pre { background:#0f172a; padding:10px; border-radius:8px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Credit Risk Underwriting & Policy Agent</h1>
+      <div style="color:var(--muted);font-size:0.86rem;">Deterministic Rules + Top-12 XGBoost Pipeline + Policy RAG + Gemini Tool Calling</div>
+    </div>
+    <div class="links">
+      <a href="/docs" target="_blank">Swagger API Docs (/docs)</a>
+      <a href="/metrics" target="_blank">Model Metrics (/metrics)</a>
+      <a href="/health" target="_blank">Health (/health)</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="section-title" style="margin-top:0;">1. Load Sample Applicant</div>
+      <div id="sampleButtons" class="samples">Loading samples...</div>
+
+      <div class="section-title">2. Applicant Bureau Features (Top-12 Model Inputs)</div>
+      <form id="appForm" class="form-grid">
+        <div><label>enq_L3m (Inquiries 3M)</label><input type="number" name="enq_L3m" min="0" value="1" required /></div>
+        <div><label>Age_Oldest_TL (Months)</label><input type="number" name="Age_Oldest_TL" min="0" value="48" required /></div>
+        <div><label>num_std_12mts</label><input type="number" name="num_std_12mts" min="0" value="4" required /></div>
+        <div><label>pct_PL_enq_L6m_of_ever (0-1)</label><input type="number" step="0.01" name="pct_PL_enq_L6m_of_ever" min="0" max="1" value="0.2" required /></div>
+        <div><label>max_recent_level_of_deliq (DPD)</label><input type="number" name="max_recent_level_of_deliq" min="0" value="0" required /></div>
+        <div><label>time_since_recent_enq (Days)</label><input type="number" name="time_since_recent_enq" min="0" value="90" required /></div>
+        <div><label>recent_level_of_deliq (DPD)</label><input type="number" name="recent_level_of_deliq" min="0" value="0" required /></div>
+        <div><label>Secured_TL (Count)</label><input type="number" name="Secured_TL" min="0" value="2" required /></div>
+        <div><label>Age_Newest_TL (Months)</label><input type="number" name="Age_Newest_TL" min="0" value="12" required /></div>
+        <div>
+          <label>EDUCATION</label>
+          <select name="EDUCATION">
+            <option>GRADUATE</option><option>POST-GRADUATE</option><option>PROFESSIONAL</option>
+            <option>UNDER GRADUATE</option><option>12TH</option><option>SSC</option><option>OTHERS</option>
+          </select>
+        </div>
+        <div>
+          <label>last_prod_enq2</label>
+          <select name="last_prod_enq2">
+            <option>ConsumerLoan</option><option>PL</option><option>CC</option><option>HL</option><option>AL</option><option>others</option>
+          </select>
+        </div>
+        <div>
+          <label>first_prod_enq2</label>
+          <select name="first_prod_enq2">
+            <option>ConsumerLoan</option><option>PL</option><option>CC</option><option>HL</option><option>AL</option><option>others</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="actions">
+        <button id="btnTriage" class="primary" onclick="runEndpoint('/triage')">Run Full AI Agent (/triage)</button>
+        <button id="btnPredict" class="secondary" onclick="runEndpoint('/predict')">Fast ML + Rules (/predict)</button>
+      </div>
+    </div>
+
+    <div class="card" id="resultCard">
+      <div class="section-title" style="margin-top:0;">Underwriting Decision Output</div>
+      <div style="color:var(--muted);font-size:0.9rem;">Select a sample profile on the left and click <b>Run Full AI Agent</b> to inspect the ML probabilities, deterministic guardrails, RAG policy citations, and tool execution trace.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const INT_FIELDS = new Set(["enq_L3m","Age_Oldest_TL","num_std_12mts","max_recent_level_of_deliq","time_since_recent_enq","recent_level_of_deliq","Secured_TL","Age_Newest_TL"]);
+
+async function loadSamples() {
+  const res = await fetch("/samples");
+  const data = await res.json();
+  const box = document.getElementById("sampleButtons");
+  box.innerHTML = "";
+  data.samples.forEach((s, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "sample-btn";
+    btn.type = "button";
+    btn.textContent = s.label.split("(")[0].trim();
+    btn.title = s.label;
+    btn.onclick = () => fillForm(s.payload);
+    box.appendChild(btn);
+    if (idx === 2) fillForm(s.payload);
+  });
+}
+
+function fillForm(payload) {
+  const form = document.getElementById("appForm");
+  Object.entries(payload).forEach(([k, v]) => {
+    if (form.elements[k]) form.elements[k].value = v;
+  });
+}
+
+function readPayload() {
+  const form = document.getElementById("appForm");
+  const obj = {};
+  for (const el of form.elements) {
+    if (!el.name) continue;
+    if (INT_FIELDS.has(el.name)) obj[el.name] = parseInt(el.value, 10);
+    else if (el.name === "pct_PL_enq_L6m_of_ever") obj[el.name] = parseFloat(el.value);
+    else obj[el.name] = el.value;
+  }
+  return obj;
+}
+
+async function runEndpoint(path) {
+  const b1 = document.getElementById("btnTriage"), b2 = document.getElementById("btnPredict");
+  const card = document.getElementById("resultCard");
+  b1.disabled = b2.disabled = true;
+  card.innerHTML = `<div class="section-title" style="margin-top:0;">Evaluating via ${path}...</div><div style="color:var(--muted);">Running ML inference, policy RAG, and guardrails...</div>`;
+  try {
+    const res = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(readPayload()),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(data));
+    renderResult(data);
+  } catch (err) {
+    card.innerHTML = `<div class="alert">Error: ${err.message}</div>`;
+  } finally {
+    b1.disabled = b2.disabled = false;
+  }
+}
+
+function renderResult(d) {
+  const probs = d.ml_prediction.probabilities;
+  const bars = Object.entries(probs).map(([k, v]) =>
+    `<div class="bar-row"><span style="width:26px;font-weight:600;">${k}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(v*100).toFixed(1)}%"></div></div>
+      <span style="width:48px;text-align:right;">${(v*100).toFixed(1)}%</span></div>`
+  ).join("");
+
+  const triggers = d.guardrail_triggers?.length
+    ? `<ul>${d.guardrail_triggers.map(t => `<li>${t}</li>`).join("")}</ul>`
+    : `<div style="color:var(--muted);font-size:0.85rem;">None triggered.</div>`;
+
+  const memoHtml = d.analyst_memo ? `
+    <div class="section-title">Analyst Memo</div>
+    <p style="font-size:0.9rem;margin:4px 0 8px;">${d.analyst_memo.analyst_summary}</p>
+    <div>${(d.analyst_memo.cited_sections || []).map(s => `<span class="pill">${s}</span>`).join(" ")}</div>
+    <div class="section-title">Key Risk Factors</div>
+    <ul>${(d.analyst_memo.key_risk_factors || []).map(r => `<li>${r}</li>`).join("")}</ul>` : "";
+
+  const fallbackHtml = d.fallback_reason ? `<div class="alert"><b>Fallback Mode:</b> ${d.fallback_reason}</div>` : "";
+  const overrideHtml = d.override_reason ? `<div class="alert"><b>Guardrail Override:</b> ${d.override_reason}</div>` : "";
+  const traceHtml = d.tool_trace?.length ? `<div class="section-title">Agent Tool Trace</div><pre>${JSON.stringify(d.tool_trace, null, 2)}</pre>` : "";
+
+  document.getElementById("resultCard").innerHTML = `
+    <div style="margin-bottom:10px;">
+      <span class="badge ${d.final_decision}">${d.final_decision}</span>
+      <span class="pill">${d.mode}</span>
+      ${d.latency_ms ? `<span class="pill">${d.latency_ms} ms</span>` : ""}
+    </div>
+    ${fallbackHtml}${overrideHtml}
+    <div class="section-title">ML Tier Probabilities (Predicted: ${d.ml_prediction.predicted_tier} | Margin: ${(d.ml_prediction.top2_margin*100).toFixed(1)}%)</div>
+    ${bars}
+    <div class="section-title">Deterministic Guardrail Triggers</div>
+    ${triggers}
+    ${memoHtml}
+    ${traceHtml}
+  `;
+}
+
+loadSamples();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+[
+  {
+    "id": "sample_p1",
+    "label": "Prime Applicant (Expected P1 - Auto Approve)",
+    "source": "unseen_anonymized",
+    "payload": {
+      "enq_L3m": "0",
+      "Age_Oldest_TL": "131",
+      "num_std_12mts": "16",
+      "pct_PL_enq_L6m_of_ever": "0.0",
+      "max_recent_level_of_deliq": "0",
+      "time_since_recent_enq": "3951",
+      "last_prod_enq2": "AL",
+      "recent_level_of_deliq": "0",
+      "EDUCATION": "POST-GRADUATE",
+      "first_prod_enq2": "AL",
+      "Secured_TL": "3",
+      "Age_Newest_TL": "32"
+    }
+  },
+  {
+    "id": "sample_p2",
+    "label": "Standard Applicant (Expected P2 - Standard Approval)",
+    "source": "unseen_anonymized",
+    "payload": {
+      "enq_L3m": "0",
+      "Age_Oldest_TL": "8",
+      "num_std_12mts": "0",
+      "pct_PL_enq_L6m_of_ever": "0.0",
+      "max_recent_level_of_deliq": "0",
+      "time_since_recent_enq": "247",
+      "last_prod_enq2": "others",
+      "recent_level_of_deliq": "0",
+      "EDUCATION": "SSC",
+      "first_prod_enq2": "others",
+      "Secured_TL": "1",
+      "Age_Newest_TL": "8"
+    }
+  },
+  {
+    "id": "sample_p3",
+    "label": "Borderline Applicant (Expected P3 - Mandatory Escalation)",
+    "source": "unseen_anonymized",
+    "payload": {
+      "enq_L3m": "1",
+      "Age_Oldest_TL": "10",
+      "num_std_12mts": "0",
+      "pct_PL_enq_L6m_of_ever": "1.0",
+      "max_recent_level_of_deliq": "0",
+      "time_since_recent_enq": "79",
+      "last_prod_enq2": "PL",
+      "recent_level_of_deliq": "0",
+      "EDUCATION": "GRADUATE",
+      "first_prod_enq2": "others",
+      "Secured_TL": "0",
+      "Age_Newest_TL": "10"
+    }
+  },
+  {
+    "id": "sample_p4",
+    "label": "High-Risk Applicant (Expected P4 - Auto Reject)",
+    "source": "unseen_anonymized",
+    "payload": {
+      "enq_L3m": "7",
+      "Age_Oldest_TL": "59",
+      "num_std_12mts": "0",
+      "pct_PL_enq_L6m_of_ever": "0.667",
+      "max_recent_level_of_deliq": "26",
+      "time_since_recent_enq": "12",
+      "last_prod_enq2": "ConsumerLoan",
+      "recent_level_of_deliq": "26",
+      "EDUCATION": "GRADUATE",
+      "first_prod_enq2": "ConsumerLoan",
+      "Secured_TL": "25",
+      "Age_Newest_TL": "5"
+    }
+  },
+  {
+    "id": "sample_ambiguous",
+    "label": "Ambiguous Borderline Profile (Triggers Confidence Guardrail)",
+    "source": "test_split_anonymized",
+    "payload": {
+      "enq_L3m": "1",
+      "Age_Oldest_TL": "19",
+      "num_std_12mts": "42",
+      "pct_PL_enq_L6m_of_ever": "1.0",
+      "max_recent_level_of_deliq": "13",
+      "time_since_recent_enq": "9",
+      "last_prod_enq2": "PL",
+      "recent_level_of_deliq": "13",
+      "EDUCATION": "12TH",
+      "first_prod_enq2": "ConsumerLoan",
+      "Secured_TL": "6",
+      "Age_Newest_TL": "3"
+    }
+  }
+]
