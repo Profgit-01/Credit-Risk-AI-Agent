@@ -1,0 +1,15 @@
+# Never commit raw bank/CIBIL datasets or secrets
+data/
+*.xlsx
+*.csv
+.env
+.env.*
+!.env.example
+
+# Python & test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
